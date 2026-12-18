@@ -1,13 +1,18 @@
+import "dotenv/config";
 import express from "express";
+import { createServer } from "http";
 
 const app = express();
-
-const port = 3000;
+const server = createServer(app);
 
 app.get("/", (_req, res) => {
-    res.send("Another hello world");
+    res.json({
+        message: "hello",
+    });
 });
 
-app.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}`);
+const PORT = Number(process.env.PORT) || 3000;
+
+server.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
 });
