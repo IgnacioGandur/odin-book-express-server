@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
+import keepServerAwake from "./utils/keepServerAwake.js";
 
 const app = express();
 const server = createServer(app);
@@ -26,6 +27,8 @@ io.on("connection", (socket) => {
 });
 
 const PORT = Number(process.env.PORT) || 3000;
+
+keepServerAwake(process.env.HOST_SERVER_URL);
 
 server.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
